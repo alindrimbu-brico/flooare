@@ -122,7 +122,7 @@
             <div class="hidden md:flex gap-10 text-[10px] font-bold uppercase tracking-[0.3em] text-slate-400">
                 <a href="#analizator" class="hover:text-amber-500 transition duration-300">Sistem de Diagnoză</a>
                 <a href="#fundamente" class="hover:text-amber-500 transition duration-300">Doctrine Pitagoreice</a>
-                <a href="#academie" class="hover:text-amber-500 transition duration-300">Cursuri Academice</a>
+                <a href="#filosofie" class="hover:text-amber-500 transition duration-300">Filosofie</a>
             </div>
         </div>
     </nav>
@@ -256,7 +256,7 @@
                     <!-- Analiza Subtilă și Complexă -->
                     <div class="bg-slate-950/90 p-10 rounded-2xl border border-slate-800/80">
                         <h4 class="header-font text-xl text-white font-bold mb-6 border-b border-amber-500/20 pb-4">Decriptarea Arhetipală de Elită</h4>
-                        <div id="interpretationContent" class="text-slate-300 text-sm leading-relaxed space-y-6">
+                        <div id="interpretationContent" class="text-slate-300 text-sm leading-relaxed space-y-8">
                             <!-- Populat dinamic -->
                         </div>
                     </div>
@@ -286,7 +286,7 @@
                         <div class="text-5xl font-black text-slate-800 header-font">I</div>
                         <h3 class="header-font text-xl text-white font-bold">Arhetipurile și Matricea Primară</h3>
                         <p class="text-slate-400 text-xs leading-relaxed">
-                            Cercetarea celor nouă compartimente ale Pătratului lui Pitagora dezvăluie faptul că fiecare număr de la 1 la 9 rezonează cu o funcție cosmică și organică precisă. Nu este vorba despre magie, ci despre asimilarea structurală a energiilor psihice. Analizând celulele ego-ului (1), energiei (2) și memoriei (9), definim profilul de rezistență al conștiinței în fața presiunilor realității obiective.
+                            Cercetarea celor nouă compartimente ale Pătratului lui Pitagora dezvăluie faptul că fiecare număr de la 1 la 9 rezonează cu o funcție cosmică și organică precisă. Nu este vorba de hazard, ci de asimilarea structurală a energiilor psihice. Analizând celulele ego-ului (1), energiei (2) și memoriei (9), definim profilul de rezistență al conștiinței în fața presiunilor realității obiective.
                         </p>
                         <div class="pt-4 border-t border-slate-800 text-xs text-slate-500 leading-relaxed">
                             <strong>Linii energetice cheie:</strong> Linia Voinței (1-4-7), Linia Logicii (2-5-8), Linia Spiritualității (3-6-9). Cum reacționează acestea sub presiunea influxurilor zilnice.
@@ -403,7 +403,7 @@
                 <h2 class="header-font text-3xl md:text-5xl text-white font-extrabold tracking-widest uppercase">Algoritmii de Lucru Pitagoreici</h2>
                 
                 <p class="text-slate-300 text-sm leading-relaxed font-light">
-                    Calculul matricei nu este o simplă însumare a cifrelor datei de naștere. Pentru a decripta straturile subtile ale conștiinței, folosim sistemul originar de calcul al celor **4 Numere de Lucru (W1-W4)**, popularizat în școlile de numerologie de elită din spațiul est-european și rusesc.
+                    Calculul matricei nu este o simplă însumare a cifrelor datei de naștere. Pentru a decripta straturile subtile ale conștiinței, folosim sistemul originar de calcul al celor **4 Numere de Lucru ($W_1-W_4$)**, popularizat în școlile de numerologie de elită din spațiul est-european și rusesc.
                 </p>
 
                 <div class="space-y-6 pt-6 border-t border-slate-800">
@@ -487,7 +487,7 @@
             <div class="flex gap-8 text-[11px] font-bold uppercase tracking-widest text-slate-400">
                 <a href="#analizator" class="hover:text-amber-500 transition duration-300">Calculator</a>
                 <a href="#fundamente" class="hover:text-amber-500 transition duration-300">Doctrine</a>
-                <a href="#academie" class="hover:text-amber-500 transition duration-300">Cursuri</a>
+                <a href="#filosofie" class="hover:text-amber-500 transition duration-300">Filosofie</a>
             </div>
         </div>
     </footer>
@@ -548,7 +548,8 @@
             const placeInput = document.getElementById('calcPlace').value.trim();
 
             if (!nameInput || !dobInput) {
-                return; // Ignorare calcul necompletat
+                alert("Te rugăm să introduci cel puțin Numele și Data Nașterii.");
+                return;
             }
 
             // Descompunere dată de naștere
@@ -617,13 +618,11 @@
             updateRadar(physical, emotional, mental, intuitive);
 
             // Calculul Parcursului Psiho-Energetic (Ciclul Vieții)
-            // Algoritm autentic de prognoză a bioritmului de destin (Zi * Lună * An)
             const yearNum = parseInt(yearStr);
             const monthNum = parseInt(monthStr);
             const dayNum = parseInt(dayStr);
             const factorProduct = (dayNum * monthNum * yearNum).toString();
             
-            // Extragere 7 puncte de intensitate energetică (cicluri de 12 ani, de la 0 la 72 de ani)
             const cyclePoints = [];
             for (let i = 0; i < 7; i++) {
                 const digit = factorProduct[i % factorProduct.length] ? parseInt(factorProduct[i % factorProduct.length]) : 5;
@@ -632,8 +631,8 @@
 
             updateLifecycleChart(cyclePoints);
 
-            // Generarea interpretării profunde și subtile
-            generateInterpretation(nameInput, occurrences, w2, nameScore, cyclePoints);
+            // Generarea interpretării profunde și subtile de elită mondială
+            generateDeepInterpretation(nameInput, occurrences, w1, w2, w3, w4, nameScore, placeScore, cyclePoints);
 
             // Afișare Dashboard
             const dash = document.getElementById('supremeDashboard');
@@ -722,40 +721,232 @@
             });
         }
 
-        function generateInterpretation(name, occs, destiny, nameScore, points) {
+        // Baza de date pentru interpretări arhetipale extinse de nivel mondial
+        const cellInterpretations = {
+            1: {
+                0: "Lipsă totală de egoism aparent, dar cu un risc uriaș de rătăcire a identității. Conștiința voastră are nevoie de un ancoraj extern puternic.",
+                1: "Ego de tip 'Supraviețuitor'. Manifestați o dependență profundă de opinia grupului. Subtilitatea voastră psihologică constă în teama de respingere; tindeți să vă sacrificați dorințele proprii pentru a păstra armonia externă. Trebuie să vă dezvoltați asertivitatea conștientă.",
+                2: "Ego de tip 'Echilibru Empatic'. Este raportul ideal pitagoreic de cooperare. Aveți capacitatea rară de a vă impune viziunile fără a leza spațiul energetic al celor din jur. Sunteți un diplomat nativ, echilibrat psihic.",
+                3: "Ego de tip 'Nucleu Instabil'. Oscilați periculos între episoade de auto-depreciere severă și puseuri de orgoliu intens. Este o amprentă spirituală a celor care caută confirmări constante, fiind ușor influențabili de complimente sau critici.",
+                4: "Ego de tip 'Conducător Suprem'. Configurație de lider nativ, dotat cu o voință de fier și capacitatea de a rezista la presiuni sistemice extreme. Punctul slab major este rigiditatea dogmatică: acceptați cu extrem de mare greutate opiniile contrare și tindeți să monopolizați adevărul.",
+                5: "Ego de tip 'Magnet Dictatorial'. Voință carismatică extremă. Aveți o putere de influență hipnotică asupra maselor, însă riscul de a vă transforma în propriul tiran este uriaș. Calea voastră spre eliberare implică cultivarea smereniei intelectuale.",
+                6: "Ego de tip 'Suprasolicitare Cosmică'. O densitate vibrațională care poate duce la auto-distrugere psihică dacă energia mentală nu este descărcată în proiecte de anvergură planetară. Sunteți un canal pur de manifestare a voinței colective."
+            },
+            2: {
+                0: "Vampirism Energetic Inconștient. Câmpul vostru bio-energetic are un deficit structural major de absorbție. Vă alimentați inconștient din energia vitală a celor din jur, fiind extrem de predispuși la oboseală cronică. Regula voastră de viață fundamentală este interdicția totală de a intra în conflicte sterile și necesitatea practicării tehnicilor de respirație sau meditație.",
+                1: "Bio-energie fluidă și oscilantă. Vă încărcați greu și vă descărcați extrem de repede. Sunteți hipersensibili la mediile aglomerate și la stările negative ale oamenilor din jur. Trebuie să învățați să vă protejați câmpul prin bariere mentale.",
+                2: "Suficiență energetică ideală. Aveți resursele optime pentru a vă îndeplini sarcinile zilnice și a oferi suport subtil celor din jur. Configurația perfectă pentru terapeuți, medici sau consilieri psihologici.",
+                3: "Senzitivitate psihică și mediumnitate latentă. Această vibrație indică o capacitate extrasenzorială nativă. Puteți simți dincolo de cuvinte, însă instabilitatea voastră emoțională este prețul plătit pentru acest canal deschis.",
+                4: "Donator energetic masiv. Sunteți un generator cosmic de forță vitală. Oamenii se simt atrași instinctiv de prezența voastră pentru a se încărca. Dacă nu învățați să spuneți 'NU', veți fi epuizat complet de persoanele parazitare."
+            },
+            3: {
+                0: "Gândire pur intuitivă, non-liniară. Absența cifrei 3 indică faptul că nu asimilați realitatea prin procese logice rigide, ci prin sclipiri intuitive. Totuși, sunteți predispuși la haos mental și dezorganizare în planificarea pe termen lung.",
+                1: "Interes fluctuant pentru știință. Vă lăsați ușor atras de subiecte diverse, dar vă lipsește perseverența de a aprofunda un singur domeniu până la nivel de expert. Sunteți un enciclopedist de suprafață.",
+                2: "Inteligență structurată, analitică. Capacitate deosebită de a lucra cu scheme logice, sisteme matematice sau filosofie exactă. Sunteți atras de rigoare și claritate conceptuală.",
+                3: "Geniu academic sau obsesie compulsivă. Mintea voastră nu se oprește niciodată din analizat și disecat detalii. Aveți o capacitate imensă de cercetare, dar riscați să vă pierdeți în amănunte irelevante."
+            },
+            4: {
+                0: "Sănătate fizică fragilă din naștere. Corpul vostru nu deține rezerve genetice masive de rezistență biologică. Sunteți obligați să aveți un stil de viață ascetic, să practicați sport regulat și să evitați complet toxinele de orice natură.",
+                1: "Sănătate medie. Corpul reacționează rapid la semnalele de stres psihic. Somatizați frecvent tensiunile emoționale, transformându-le în afecțiuni fizice temporare.",
+                2: "Rezistență fizică deosebită. Structură osoasă și musculară robustă, capacitate de recuperare rapidă după traume sau efort intens. Corp optim pentru discipline atletice.",
+                3: "Vigoare fizică excepțională, aproape imună la factorii patogeni externi. Riscul major este neglijarea propriului corp din cauza sentimentului iluzoriu de invulnerabilitate."
+            },
+            5: {
+                0: "Absența canalului logic nativ. Deciziile voastre sunt luate exclusiv sub imperiul emoțiilor de moment sau pe baza încercărilor și greșelilor repetate. Sunteți lipsiți de un filtru obiectiv de protecție mentală.",
+                1: "Canal intuitiv funcțional, dar slab conectat la conștient. Aveți premoniții, dar tindeți să le ignorați în favoarea unor raționamente pseudo-logice.",
+                2: "Intuiție excepțională, dublată de o capacitate logică rară. Puteți previziona cursul evenimentelor cu o acuratețe uimitoare. Sunteți un strateg de excepție.",
+                3: "Clarviziune și abilități de prognoză cosmică. Mintea voastră accesează direct straturile informaționale superioare. Punctul slab este deconectarea parțială de la realitatea pragmatică."
+            },
+            6: {
+                0: "Muncă pur intelectuală sau artistică. Sunteți complet incompatibili cu efortul fizic brut sau cu rutinele repetitive plictisitoare. Dacă vă forțați să lucrați în astfel de medii, vă veți distruge bioenergia.",
+                1: "Muncitor responsabil, stabil. Aveți nevoie de sarcini clare și structurate pentru a vă demonstra utilitatea practică.",
+                2: "Abilități de aur în plan manual sau tehnic. Puteți materializa cu o ușurință uimitoare concepte abstracte în obiecte fizice perfect funcționale.",
+                3: "Manipulare energetică sau forță distructivă latentă. Sunteți capabili de efort fizic inuman, dar tindeți să folosiți munca ca pe un mecanism de evadare din fața propriilor probleme psihologice."
+            },
+            7: {
+                0: "Norocul personal se construiește exclusiv prin efort conștient și disciplină karmică. Nimic nu vă este oferit gratuit; fiecare succes este rezultatul direct al evoluției voastre.",
+                1: "Protecție divină parțială. Sunteți feriți de accidentele majore ale vieții, dar trebuie să vă cultivați creativitatea pentru a deschide porțile oportunităților.",
+                2: "Noroc nativ excepțional, de tip 'Asistență Cosmică'. Împrejurările vieții se așează întotdeauna în favoarea voastră atunci când sunteți pe calea corectă.",
+                3: "Destin mesianic sau teste karmice severe. Sunteți sub o lupă spirituală uriașă. Orice greșeală morală măruntă este penalizată instantaneu de Univers pentru a vă corecta traiectoria."
+            },
+            8: {
+                0: "Simțul datoriei ancestrale slab manifestat. Sunteți un individualist convins, axat pe propria dezvoltare și libertate. Riscul este instalarea unui egoism rece și detașat față de nevoile semenilor.",
+                1: "Simțul responsabilității activat la nivel mediu. Vă pasă de familie și de comunitate, dar vă protejați cu strictețe limitele personale.",
+                2: "Datorie karmică uriașă, spirit de sacrificiu nativ. Sunteți capabili să vă puneți complet viața în slujba unui ideal superior sau a salvării celorlalți.",
+                3: "Mesager spiritual sau reformator social. Purtați pe umeri destinele unor grupuri mari de oameni, manifestând un simț al dreptății absolute."
+            },
+            9: {
+                0: "Sunteți complet deconectat de la trecut. Memoria voastră este orientată exclusiv pe momentul prezent, ceea ce vă face să repetați aceleași greșeli la infinit.",
+                1: "Memorie selectivă, oscilantă. Rețineți doar ceea ce vă impactează emoțional, ignorând datele structurale esențiale.",
+                2: "Memorie strălucită, minte agilă și ascuțită. Rețineți informații complexe cu o ușurință de invidiat și aveți capacitatea de a face conexiuni rapide.",
+                3: "Geniu mental, acces direct la memoria universală. Capacitate uriașă de stocare a datelor, dar cu riscul de a vă supraîncărca sistemul nervos."
+            }
+        };
+
+        const lineInterpretations = {
+            row1: "Axa Individualității și a Scopului Personal (1-4-7): Indică capacitatea voastră de a vă defini ca entitate distinctă, de a vă menține vitalitatea fizică și de a materializa norocul cosmic în reușite concrete.",
+            row2: "Axa Socială, de Familie și Stabilitate Emoțională (2-5-8): Măsoară calitatea conexiunilor voastre cu cei din jur, prezența filtrului logic protectiv și profunzimea simțului datoriei morale.",
+            row3: "Axa Stabilității Materiale și Pragmatismului (3-6-9): Evidențiază modul în care vă ancorați în realitatea fizică directă, interesul pentru științe exacte și capacitatea de organizare pragmatică.",
+            col1: "Coloana Autoevaluării și Forței Interioare (1-2-3): Reflectă direct stima de sine, resursele energetice primare și dorința de cunoaștere profundă a lumii exterioare.",
+            col2: "Coloana Realizării Profesionale și Financiare (4-5-6): Guvernează capacitatea voastră de a vă construi o carieră stabilă, de a folosi intuiția în afaceri și de a depune efort fizic organizat.",
+            col3: "Coloana Conexiunii Divine și a Talentelor (7-8-9): Reprezintă poarta voastră de acces către inspirația artistică, împlinirea datoriei spirituale superioare și utilizarea memoriei noetice.",
+            diag1: "Diagonala Spiritualității și a Credinței (3-5-7): Această axă indică nivelul de deschidere metafizică, capacitatea de a trăi viața prin prisma unor adevăruri subtile și senzualitatea mistică.",
+            diag2: "Diagonala Voinței Spirituale și Conexiunii Cosmice (1-5-9): Reprezintă motorul central al evoluției voastre, determinarea de a vă îndeplini destinul și legătura directă cu Arhetipul Divin."
+        };
+
+        const destinyInterpretations = {
+            1: "Calea Pionierului și a Liderului Solitar. Misiunea voastră este să deschideți drumuri noi, să vă dezvoltați o individualitate de nezdruncinat și să deveniți un far de orientare pentru ceilalți.",
+            2: "Calea Diplomatului și a Mediatorului Cosmic. Sunteți aici pentru a învăța cooperarea, echilibrul dintre extreme și arta de a uni destine fragmentate.",
+            3: "Calea Creatorului și a Comunicatorului de Elită. Trebuie să vă folosiți mintea strălucită pentru a exprima adevăruri subtile prin artă, scris, discurs academic sau știință.",
+            4: "Calea Constructorului Disciplinat. Misiunea voastră implică organizarea haosului, crearea de structuri durabile (fizice sau conceptuale) și respectarea legilor divine pe pământ.",
+            5: "Calea Exploratorului Liber și Transmutatorului. Sunteți un agent al schimbării, menit să experimenteze viața în toate aspectele ei și să transmită mai departe înțelepciunea adaptabilității.",
+            6: "Calea Învățătorului și a Vindecătorului Familial. Responsabilitatea voastră majoră este să aduceți armonie, frumusețe, dragoste necondiționată și vindecare celor din jur.",
+            7: "Calea Căutătorului Spiritual și a Filosofului. Sunteți chemați să priviți dincolo de iluzia materiei, să studiați legile ezoterice ale Universului și să vă izolați periodic pentru introspecție.",
+            8: "Calea Manifestării Puterii și Abundenței Spirituale. Trebuie să învățați echilibrul perfect dintre lumea materială și cea spirituală, administrând resurse mari pentru binele colectiv.",
+            9: "Calea Umanitaristului și a Înțeleptului Universal. Sunteți la capătul unui ciclu evolutiv. Misiunea voastră este compasiunea absolută, iertarea totală și oferirea înțelepciunii voastre lumii.",
+            11: "Calea Maestrului spiritual iluminat. Purtați o vibrație cosmică uriașă de trezire a conștiinței colective. Sunteți supuși unor teste morale extrem de aspre.",
+            22: "Calea Arhitectului Cosmic. Aveți capacitatea de a materializa utopii și de a construi sisteme de anvergură planetară pentru binele întregii umanități."
+        };
+
+        function generateDeepInterpretation(name, occs, w1, w2, w3, w4, nameScore, placeScore, points) {
             let html = "";
 
-            html += `<p class="mb-4">Structura voastră subtilă de vibrație este condusă de Cifra Destinului **${destiny}**, rezonând social cu vibrația numelui **${nameScore}**. Nu suntem supuși hazardului; suntem sclavii sau stăpânii algoritmului nostru natal.</p>`;
+            // Titlul raportului
+            html += `<div class="space-y-6">`;
+            html += `<h3 class="header-font text-2xl text-amber-500 font-extrabold tracking-widest text-center border-b border-amber-500/20 pb-4">RAPORT DE DIAGNOZĂ SAPIENTIA MUNDI</h3>`;
+            html += `<p class="text-sm leading-relaxed text-slate-300 italic text-center">„Cunoaște-te pe tine însuți și vei cunoaște Universul și Zeii.” — Inscripție pe Templul din Delphi</p>`;
+            html += `</div>`;
 
-            // Analiză detaliată a fiecărui aspect al vieții
-            const egoCount = occs[1];
-            if (egoCount >= 4) {
-                html += `<div class="mb-4"><strong class="text-white">Axa Conștiinței Extreme (Ego ${"1".repeat(egoCount)}):</strong> Acest surplus de "1" indică o voință de oțel, o rezistență masivă la sugestie, dar și un risc imens de rigiditate. Sunteți o forță capabilă să modifice realitatea celorlalți, însă eliberarea minții voastre cere să învățați să nu deveniți propriul tiran.</div>`;
-            } else if (egoCount <= 1) {
-                html += `<div class="mb-4"><strong class="text-white">Axa Conștiinței Fluide (Ego 1):</strong> Aveți tendința de a vă pune pe plan secund și de a asimila inconștient dorințele celor din jur. Pentru a vă regăsi centrul, este necesar să cultivați un ego stabil prin disciplina individualizării.</div>`;
-            } else {
-                html += `<div class="mb-4"><strong class="text-white">Ego Echilibrat:</strong> Configurație ideală a voinței, propice cooperării intelectuale și evoluției asertive.</div>`;
+            // Secțiunea I: Formulele Supreme de Lucru ($W_1 - W_4$)
+            html += `<div class="space-y-4 pt-6 border-t border-slate-800">`;
+            html += `<h4 class="header-font text-lg text-white font-bold tracking-wider flex items-center gap-2"><span class="text-amber-500">I.</span> Algoritmul Operativ de Lucru</h4>`;
+            html += `<p class="text-xs text-slate-400">Calculul evolutiv conform formulelor matematice sacre pitagoreice:</p>`;
+            
+            html += `<div class="grid md:grid-cols-2 gap-4 mt-2">`;
+            html += `<div class="p-4 bg-slate-950/80 rounded-xl border border-slate-800/60">`;
+            html += `<p class="text-xs font-mono text-amber-500/80">$W_1 = ${w1}$ (Potențialul Primar)</p>`;
+            html += `<p class="text-[11px] text-slate-400 mt-1">Suma brută a tuturor elementelor temporale de naștere. Reprezintă totalitatea resurselor brute, bagajul brut cu care conștiința voastră a coborât în planul fizic pentru a-și începe procesul de manifestare.</p>`;
+            html += `</div>`;
+            html += `<div class="p-4 bg-slate-950/80 rounded-xl border border-slate-800/60">`;
+            html += `<p class="text-xs font-mono text-amber-500/80">$W_2 = ${w2}$ (Cifra Destinului)</p>`;
+            html += `<p class="text-[11px] text-slate-400 mt-1">Vectorul cosmic principal. Aceasta indică direcția obligatorie de evoluție spirituală a sufletului, frecvența la care trebuie să vă acordați pe parcursul acestei existențe pământești.</p>`;
+            html += `</div>`;
+            html += `<div class="p-4 bg-slate-950/80 rounded-xl border border-slate-800/60">`;
+            html += `<p class="text-xs font-mono text-amber-500/80">$W_3 = ${w3}$ (Karma de Neam / Zestrea Genetică)</p>`;
+            html += `<p class="text-[11px] text-slate-400 mt-1">Obținut prin formula $W_3 = W_1 - 2 \\cdot d_1$. Dezvăluie datoria genetică moștenită de la strămoși, blocajele sau resursele ancestrale pe care sunteți datori să le transmutați.</p>`;
+            html += `</div>`;
+            html += `<div class="p-4 bg-slate-950/80 rounded-xl border border-slate-800/60">`;
+            html += `<p class="text-xs font-mono text-amber-500/80">$W_4 = ${w4}$ (Potențialul de Pornire)</p>`;
+            html += `<p class="text-[11px] text-slate-400 mt-1">Calitatea principală sau defectul pe care l-ați stăpânit în prima parte a vieții, acționând ca rampă de lansare sau ca principal obstacol de depășit.</p>`;
+            html += `</div>`;
+            html += `</div>`;
+            html += `</div>`;
+
+            // Secțiunea II: Analiza detaliată a celulelor
+            html += `<div class="space-y-6 pt-6 border-t border-slate-800">`;
+            html += `<h4 class="header-font text-lg text-white font-bold tracking-wider flex items-center gap-2"><span class="text-amber-500">II.</span> Diagnosticarea Celulelor Matriceale</h4>`;
+            
+            for (let i = 1; i <= 9; i++) {
+                const count = occs[i];
+                let text = "";
+                if (cellInterpretations[i] && cellInterpretations[i][count] !== undefined) {
+                    text = cellInterpretations[i][count];
+                } else {
+                    text = cellInterpretations[i][count >= 4 ? 4 : count] || "Configurație complexă ce necesită analiză individualizată la curs.";
+                }
+                
+                const titles = ["Ego", "Energie", "Cunoaștere", "Sănătate", "Logică", "Muncă", "Talent", "Datorie", "Memorie"];
+                html += `<div class="p-5 bg-slate-950/40 rounded-xl border border-slate-900 hover:border-amber-500/10 transition-all">`;
+                html += `<p class="text-xs font-bold text-amber-500 uppercase tracking-widest mb-1">Celula ${i} — ${titles[i-1]} (${count > 0 ? i.toString().repeat(count) : "Fără Cifră"})</p>`;
+                html += `<p class="text-xs leading-relaxed text-slate-300">${text}</p>`;
+                html += `</div>`;
             }
+            html += `</div>`;
 
-            const energyCount = occs[2];
-            if (energyCount >= 4) {
-                html += `<div class="mb-4"><strong class="text-white">Exces Bio-Energetic (Energie ${"2".repeat(energyCount)}):</strong> Un flux vital imens care vă face magnetici și rezistenți la efort fizic sau psihic. Atenție însă la „scurgerile” energetice necontrolate prin conflicte inutile sau reacții impulsive.</div>`;
-            } else if (energyCount === 0) {
-                html += `<div class="mb-4 text-amber-500 font-semibold"><strong class="text-white">Deficit de Energie (Lipsa Cifrei 2):</strong> Sunteți un „vampir energetic” inconștient, depindeți masiv de stările și prezența celor din jur pentru a vă asigura combustibilul vital. Cursurile noastre teoretice vă învață tehnici precise de auto-generare energetică.</div>`;
+            // Secțiunea III: Analiza Transmutațiilor Energetice
+            html += `<div class="space-y-4 pt-6 border-t border-slate-800">`;
+            html += `<h4 class="header-font text-lg text-white font-bold tracking-wider flex items-center gap-2"><span class="text-amber-500">III.</span> Transmutațiile Energetice active</h4>`;
+            html += `<p class="text-xs text-slate-400 leading-relaxed">Conform legilor fizicii ezoterice pitagoreice, energia din matrice nu este statică, ci circulă prin canale de transformare în condiții de presiune psihică sau efort spiritual voluntar:</p>`;
+            
+            // Transmutarea 1-8
+            html += `<div class="p-5 bg-slate-950/60 rounded-xl border border-slate-800/80 space-y-2">`;
+            html += `<p class="text-xs font-bold text-white uppercase tracking-wider">Canalul $1 \\leftrightarrow 8$ (Ego vs Datorie)</p>`;
+            html += `<p class="text-[11px] text-slate-300 leading-relaxed">Dacă dețineți un surplus de cifre de $1$ și un deficit de $8$, sunteți chemați să transmutați voința personală deșartă în simț al responsabilității colective. În momente de criză spirituală majoră, ego-ul se prăbușește pentru a face loc devotamentului pur. Invers, dacă aveți mulți de $8$, dar puțini de $1$, tindeți să vă asumați datoriile tuturor până când învățați să vă conturați propria personalitate.</p>`;
+            html += `</div>`;
+
+            // Transmutarea 2-4
+            html += `<div class="p-5 bg-slate-950/60 rounded-xl border border-slate-800/80 space-y-2">`;
+            html += `<p class="text-xs font-bold text-white uppercase tracking-wider">Canalul $2 \\leftrightarrow 4$ (Bioenergie vs Sănătate)</p>`;
+            html += `<p class="text-[11px] text-slate-300 leading-relaxed">Acesta este canalul vitalității fizice directe. Lipsa cifrei $4$ (sănătate vulnerabilă) poate fi complet compensată dacă dețineți cel puțin doi de $2$ (energie de rezervă), permițându-vă să generați rezistență organică prin tehnici de control mental și fizic. Dacă ambele celule sunt deficitare, sunteți extrem de expuși oboselii somatice.</p>`;
+            html += `</div>`;
+            html += `</div>`;
+
+            // Secțiunea IV: Analiza Axelor Geometrice
+            html += `<div class="space-y-4 pt-6 border-t border-slate-800">`;
+            html += `<h4 class="header-font text-lg text-white font-bold tracking-wider flex items-center gap-2"><span class="text-amber-500">IV.</span> Geometria Sacră a Axelor Psihice</h4>`;
+            
+            const row1Val = occs[1] + occs[4] + occs[7];
+            const row2Val = occs[2] + occs[5] + occs[8];
+            const row3Val = occs[3] + occs[6] + occs[9];
+            const col1Val = occs[1] + occs[2] + occs[3];
+            const col2Val = occs[4] + occs[5] + occs[6];
+            const col3Val = occs[7] + occs[8] + occs[9];
+            const diag1Val = occs[3] + occs[5] + occs[7];
+            const diag2Val = occs[1] + occs[5] + occs[9];
+
+            const axes = [
+                { title: "Linia Voinței Spirituale (1-4-7)", val: row1Val, desc: lineInterpretations.row1 },
+                { title: "Linia Socială (2-5-8)", val: row2Val, desc: lineInterpretations.row2 },
+                { title: "Linia Pragmatismului Material (3-6-9)", val: row3Val, desc: lineInterpretations.row3 },
+                { title: "Coloana Autoevaluării (1-2-3)", val: col1Val, desc: lineInterpretations.col1 },
+                { title: "Coloana Profesiei și Banilor (4-5-6)", val: col2Val, desc: lineInterpretations.col2 },
+                { title: "Coloana Destinului Divin (7-8-9)", val: col3Val, desc: lineInterpretations.col3 },
+                { title: "Diagonala Spiritualității (3-5-7)", val: diag1Val, desc: lineInterpretations.diag1 },
+                { title: "Diagonala Conexiunii Cosmice (1-5-9)", val: diag2Val, desc: lineInterpretations.diag2 }
+            ];
+
+            html += `<div class="grid md:grid-cols-2 gap-4">`;
+            for (let axis of axes) {
+                let status = "Stabilă";
+                if (axis.val >= 5) status = "Supraîncărcată (Forță brută)";
+                else if (axis.val <= 1) status = "Vulnerabilă (Necesită compensare)";
+                
+                html += `<div class="p-4 bg-slate-950/80 rounded-xl border border-slate-900">`;
+                html += `<div class="flex justify-between items-center mb-2">`;
+                html += `<p class="text-xs font-bold text-white tracking-wide">${axis.title}</p>`;
+                html += `<span class="px-2 py-0.5 bg-amber-500/10 border border-amber-500/25 rounded text-[9px] font-bold text-amber-500 uppercase">${status}</span>`;
+                html += `</div>`;
+                html += `<p class="text-[11px] text-slate-400 leading-relaxed">${axis.desc} (Intensitatea axei: ${axis.val} unități vibraționale).</p>`;
+                html += `</div>`;
             }
+            html += `</div>`;
+            html += `</div>`;
 
-            // Analiza canalului logic
-            const logicCount = occs[5];
-            if (logicCount === 0) {
-                html += `<div class="mb-4 text-amber-400"><strong class="text-white">Absența Canalului Logic (Lipsa Cifrei 5):</strong> Deciziile voastre sunt luate intuitiv, fără filtru de securitate. Acest tipar expune adesea spiritul la decizii eronate sub imperiul stărilor emoționale de moment. Modulul II de calcul aduce tehnici matematice de compensare pentru a construi un pod mental stabil.</div>`;
-            }
-
-            // Analiză Parcurs Temporal
+            // Secțiunea V: Sinteza Traseului Temporal (Ciclul Vieții)
             const peakAge = points.indexOf(Math.max(...points)) * 12;
             const minAge = points.indexOf(Math.min(...points)) * 12;
-            html += `<div class="mt-6 p-6 bg-amber-500/5 border border-amber-500/20 rounded-xl">`;
-            html += `<h5 class="text-amber-500 font-bold uppercase tracking-wider text-xs mb-2">Traseul Psiho-Energetic Temporal</h5>`;
-            html += `<p class="text-xs">Graficul de mai sus arată că veți atinge apogeul energetic în jurul vârstei de **${peakAge} ani**, perioadă extrem de favorabilă pentru salturi calitative de conștiință. Punctul de minim energetic se situează la vârsta de **${minAge} ani**, moment în care se recomandă introspecție profundă, reducerea expunerii sociale și evitarea deciziilor majore fără o analiză structurală de tipologie.</p>`;
+
+            html += `<div class="space-y-4 pt-6 border-t border-slate-800">`;
+            html += `<h4 class="header-font text-lg text-white font-bold tracking-wider flex items-center gap-2"><span class="text-amber-500">V.</span> Sinteza Traseului Temporal</h4>`;
+            html += `<p class="text-xs text-slate-400 leading-relaxed">Conform analizei dinamice a bioritmului vostru evolutiv de destin, parcursul psiho-energetic urmează o oscilație precisă pe axa timpului:</p>`;
+            
+            html += `<div class="p-5 bg-amber-500/5 border border-amber-500/20 rounded-2xl space-y-3">`;
+            html += `<p class="text-xs text-slate-300 leading-relaxed">Sistemul de calcul indică faptul că veți atinge **apogeul energetic maxim în jurul vârstei de ${peakAge} ani**. Aceasta reprezintă fereastra cosmică ideală pentru lansarea proiectelor majore, asumarea rolurilor de lider și materializarea completă a talentelor voastre.</p>`;
+            html += `<p class="text-xs text-slate-300 leading-relaxed">Punctul de **minim energetic se situează la vârsta de ${minAge} ani**. În această perioadă, influxul vital este redus dramatic; este obligatoriu să adoptați o poziție de conservare, să evitați deciziile radicale de business sau viață personală și să vă concentrați pe curățarea reziduurilor karmice și pe studiu individual.</p>`;
+            html += `</div>`;
+            html += `</div>`;
+
+            // Secțiunea VI: Ghidul de Evoluție (Reguli de Viață de Elită)
+            html += `<div class="space-y-4 pt-6 border-t border-slate-800">`;
+            html += `<h4 class="header-font text-lg text-white font-bold tracking-wider flex items-center gap-2"><span class="text-amber-500">VI.</span> Reguli de Aur pentru Eliberarea Conștiinței</h4>`;
+            html += `<p class="text-xs text-slate-400">Set de instrucțiuni precise adaptate la profilul vostru energetic unic:</p>`;
+            
+            html += `<ul class="space-y-3 pl-4 list-decimal text-xs text-slate-300 leading-relaxed">`;
+            html += `<li><strong>Regula Echilibrului Energetic:</strong> Deoarece vibrația numelui vostru este ${nameScore}, trebuie să vă asigurați că acțiunile sociale nu vă consumă rezervele bio-energetice calculate în celula 2. Nu vă risipiți în discuții sterile.</li>`;
+            html += `<li><strong>Regula Compensației Logice:</strong> Dacă celula 5 este goală, refuzați să luați decizii de moment bazate pe impuls. Construiți-vă tabele de analiză rațională pe hârtie înainte de orice semnătură importantă.</li>`;
+            html += `<li><strong>Regula Aliniatului Cosmic:</strong> Calea Vieții ${w2} vă cere asimilarea completă a rolului vostru natural. Nu încercați să mimați destine străine; fiți pilonul propriei frecvențe.</li>`;
+            html += `<li><strong>Regula Transmutării Voluntare:</strong> Folosiți efortul fizic conștient sau activitățile intelectuale pentru a muta surplusul energetic din celulele încărcate spre cele vulnerabile.</li>`;
+            html += `</ul>`;
             html += `</div>`;
 
             document.getElementById('interpretationContent').innerHTML = html;
