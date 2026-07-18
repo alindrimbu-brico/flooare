@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="ro" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AethelNumeros | flooare.ro - Sistem de Analiză de Elită</title>
+    <!-- Tailwind CSS pentru design minimalist, modern, de lux (Obsidian & Gold) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js pentru randarea radarului energetic de echilibru -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Inter:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --gold-light: #f59e0b;
+            --gold-dark: #b45309;
+            --gold-glow: rgba(245, 158, 11, 0.4);
+            --obsidian: #030712;
+            --card-bg: rgba(17, 24, 39, 0.7);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--obsidian);
+            color: #f3f4f6;
+            overflow-x: hidden;
+        }
+        .header-font { font-family: 'Cinzel', serif; }
+        
+        /* Efecte de strălucire aurie și gradient de lux */
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #fff 30%, #f59e0b 70%, #9a3412 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .gold-border {
+            border: 1px solid rgba(245, 158, 11, 0.2);
+            transition: all 0.3s ease;
+        }
+        .gold-border:hover {
+            border-color: var(--gold-light);
+            box-shadow: 0 0 15px var(--gold-glow);
+        }
+        
+        /* Grid-ul Matricei Psiho-Energetice */
+        .matrix-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            max-width: 380px;
+            margin: auto;
+        }
+        .matrix-slot {
+            background: rgba(10, 15, 30, 0.95);
+            border: 1px solid rgba(245, 158, 11, 0.15);
+            aspect-ratio: 1 / 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-radius: 8px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .matrix-slot.active {
+            border-color: var(--gold-light);
+            background: rgba(245, 158, 11, 0.05);
+            box-shadow: inset 0 0 15px rgba(245, 158, 11, 0.1);
+        }
+        .matrix-slot .cell-number {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: 1px;
+        }
+        .matrix-slot.active .cell-number {
+            color: var(--gold-light);
+            text-shadow: 0 0 8px var(--gold-glow);
+        }
+        .matrix-slot .cell-title {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            color: #9ca3af;
+            letter-spacing: 1.5px;
+            margin-top: 4px;
+        }
+
+        /* Scrollbar personalizat */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--obsidian); }
+        ::-webkit-scrollbar-thumb { background: #1f2937; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--gold-dark); }
+    </style>
+</head>
+<body class="selection:bg-amber-500 selection:text-black">
+
+    <nav class="fixed top-0 w-full z-50 bg-slate-950/90 backdrop-blur-md border-b border-amber-500/10">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
+            <div class="header-font text-xl md:text-2xl font-bold tracking-widest text-white">
+                FLOOARE<span class="text-amber-500">.RO</span>
+            </div>
+            <div class="flex gap-6 md:gap-10 text-[10px] font-semibold uppercase tracking-[0.3em] text-slate-400">
+                <a href="#analizator" class="hover:text-amber-500 transition">Analizator</a>
+                <a href="#curs-structura" class="hover:text-amber-500 transition">Curs Academic</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="relative pt-40 pb-20 px-6 text-center overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(245,158,11,0.05)_0%,transparent_70%)]"></div>
+        <div class="max-w-4xl mx-auto relative z-10">
+            <div class="inline-block px-4 py-1 mb-6 border border-amber-500/20 rounded-full bg-amber-500/5">
+                <span class="text-[9px] font-bold uppercase tracking-[0.4em] text-amber-500">One Persona Business Model</span>
+            </div>
+            <h1 class="header-font text-4xl sm:text-6xl md:text-7xl mb-6 font-black tracking-tight text-white">
+                Analiză Arhetipală <br>
+                <span class="gold-gradient-text">& Numerologie Sistemică</span>
+            </h1>
+            <p class="max-w-2xl mx-auto text-slate-400 text-sm sm:text-base md:text-lg font-light leading-relaxed">
+                Platforma oficială <span class="text-white font-medium">flooare.ro</span>. Un instrument academic riguros conceput pentru identificarea tiparelor psiho-comportamentale dincolo de dogmele convenționale.
+            </p>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 pb-32 space-y-32">
+
+        <section id="analizator" class="scroll-mt-28">
+            <div class="bg-slate-900/30 border border-slate-800/80 rounded-2xl p-6 md:p-12 backdrop-blur-sm relative">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-amber-500/5 rounded-full blur-3xl pointer-events-none"></div>
+                
+                <div class="max-w-2xl mx-auto text-center mb-12">
+                    <h2 class="header-font text-2xl md:text-3xl text-white font-bold tracking-widest uppercase mb-4">Motorul de Diagnoză Numerologică</h2>
+                    <p class="text-slate-400 text-xs sm:text-sm">Introduceți datele voastre de identificare pentru a extrage algoritmic coordonatele destinului conform metodelor pitagoreice și gematriei lingvistice.</p>
+                </div>
+
+                <!-- Formular Date de Intrare -->
+                <div class="grid md:grid-cols-3 gap-6 mb-8">
+                    <div class="space-y-2">
+                        <label class="text-[10px] font-bold uppercase tracking-widest text-amber-600">Nume Complet (de la naștere)</label>
+                        <input type="text" id="calcName" placeholder="Ex: Popescu Ioan Adrian" class="w-full bg-slate-950 border border-slate-800 p-4 rounded-lg text-white focus:border-amber-500/80 focus:ring-1 focus:ring-amber-500 outline-none transition text-sm">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-[10px] font-bold uppercase tracking-widest text-amber-600">Data Nașterii</label>
+                        <input type="date" id="calcDob" class="w-full bg-slate-950 border border-slate-800 p-4 rounded-lg text-white focus:border-amber-500/80 focus:ring-1 focus:ring-amber-500 outline-none transition text-sm">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-[10px] font-bold uppercase tracking-widest text-amber-600">Locul Nașterii (Localitate/Țară)</label>
+                        <input type="text" id="calcPlace" placeholder="Ex: Bucuresti, Romania" class="w-full bg-slate-950 border border-slate-800 p-4 rounded-lg text-white focus:border-amber-500/80 focus:ring-1 focus:ring-amber-500 outline-none transition text-sm">
+                    </div>
+                </div>
+
+                <button onclick="calculateEliteNumerology()" class="w-full py-5 bg-gradient-to-r from-amber-700 to-amber-500 hover:from-amber-600 hover:to-amber-400 text-black font-extrabold uppercase tracking-[0.3em] text-xs rounded-lg transition-all duration-300 transform hover:-translate-y-1 shadow-xl shadow-amber-950/20">
+                    Generează Matricea de Elită
+                </button>
+
+                <div id="analysisDashboard" class="hidden mt-16 pt-16 border-t border-slate-800/80 animate-in fade-in duration-700">
+                    
+                    <div class="grid lg:grid-cols-12 gap-12 items-start">
+                        
+                        <!-- Pătratul lui Pitagora / Matricea -->
+                        <div class="lg:col-span-5 space-y-6">
+                            <div class="text-center">
+                                <h3 class="header-font text-xl text-amber-500 font-bold mb-1">Matricea Psiho-Informațională</h3>
+                                <p id="workingNumbersLabel" class="text-[10px] text-slate-500 tracking-wider uppercase font-semibold"></p>
+                            </div>
+
+                            <div class="matrix-container" id="pythagorasMatrix">
+                                <div class="matrix-slot" data-slot="1"><span class="cell-number" id="cell1">-</span><span class="cell-title">Ego (1)</span></div>
+                                <div class="matrix-slot" data-slot="4"><span class="cell-number" id="cell4">-</span><span class="cell-title">Sănătate (4)</span></div>
+                                <div class="matrix-slot" data-slot="7"><span class="cell-number" id="cell7">-</span><span class="cell-title">Talent (7)</span></div>
+                                <div class="matrix-slot" data-slot="2"><span class="cell-number" id="cell2">-</span><span class="cell-title">Energie (2)</span></div>
+                                <div class="matrix-slot" data-slot="5"><span class="cell-number" id="cell5">-</span><span class="cell-title">Logică (5)</span></div>
+                                <div class="matrix-slot" data-slot="8"><span class="cell-number" id="cell8">-</span><span class="cell-title">Datorie (8)</span></div>
+                                <div class="matrix-slot" data-slot="3"><span class="cell-number" id="cell3">-</span><span class="cell-title">Cunoaștere (3)</span></div>
+                                <div class="matrix-slot" data-slot="6"><span class="cell-number" id="cell6">-</span><span class="cell-title">Muncă (6)</span></div>
+                                <div class="matrix-slot" data-slot="9"><span class="cell-number" id="cell9">-</span><span class="cell-title">Memorie (9)</span></div>
+                            </div>
+                        </div>
+
+                        <!-- Radarul de Echilibru Dynamic (Chart.js) -->
+                        <div class="lg:col-span-4 space-y-6">
+                            <div class="text-center">
+                                <h3 class="header-font text-xl text-amber-500 font-bold mb-1">Radarul de Echilibru Energetic</h3>
+                                <p class="text-[10px] text-slate-500 tracking-wider uppercase font-semibold">Distribuția pe axe</p>
+                            </div>
+                            <div class="relative w-full h-72 flex justify-center">
+                                <canvas id="radarCanvas"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Cifrele Cheie de Sinteză -->
+                        <div class="lg:col-span-3 space-y-4">
+                            <div class="text-center lg:text-left">
+                                <h3 class="header-font text-xl text-amber-500 font-bold mb-1">Vectori Cheie</h3>
+                                <p class="text-[10px] text-slate-500 tracking-wider uppercase font-semibold">Vibrații primare</p>
+                            </div>
+                            <div class="grid grid-cols-2 lg:grid-cols-1 gap-4">
+                                <div class="bg-slate-950 p-5 rounded-lg border border-slate-800/80 text-center">
+                                    <p class="text-[9px] text-amber-500/80 font-bold uppercase tracking-wider mb-1">Calea Vieții (Destin)</p>
+                                    <span id="destinyDigit" class="text-3xl font-extrabold text-white">0</span>
+                                </div>
+                                <div class="bg-slate-950 p-5 rounded-lg border border-slate-800/80 text-center">
+                                    <p class="text-[9px] text-amber-500/80 font-bold uppercase tracking-wider mb-1">Vibrația Numelui</p>
+                                    <span id="nameDigit" class="text-3xl font-extrabold text-white">0</span>
+                                </div>
+                                <div class="col-span-2 lg:col-span-1 bg-slate-950 p-5 rounded-lg border border-slate-800/80 text-center">
+                                    <p class="text-[9px] text-amber-500/80 font-bold uppercase tracking-wider mb-1">Vibrația Locului Nașterii</p>
+                                    <span id="placeDigit" class="text-xl font-extrabold text-white">-</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="mt-12 bg-slate-950/80 p-8 rounded-xl border border-slate-800/60">
+                        <h4 class="header-font text-lg text-white font-bold mb-4 border-b border-amber-500/20 pb-2">Analiza Psihofizică Subtilă</h4>
+                        <div id="interpretationContent" class="text-slate-400 text-sm leading-relaxed space-y-4">
+                            <!-- Populat dinamic de script -->
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="curs-structura" class="scroll-mt-28">
+            <div class="text-center mb-16">
+                <div class="inline-block px-3 py-1 mb-4 border border-amber-500/10 rounded-full bg-amber-500/5">
+                    <span class="text-[9px] font-bold uppercase tracking-[0.4em] text-amber-500">Calea Cunoașterii</span>
+                </div>
+                <h2 class="header-font text-3xl md:text-4xl text-white font-black tracking-widest uppercase mb-4">Curriculum: Numerologie Aplicată de Elită</h2>
+                <p class="max-w-2xl mx-auto text-slate-400 text-sm font-light">
+                    Sistemul de studiu integral care îți permite să treci de la interpretarea simplă la diagnoza completă de business și analiză arhetipală avansată.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Modulul 1 -->
+                <div class="bg-slate-900/25 border border-slate-800/80 p-8 rounded-xl hover:border-amber-500/40 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="text-4xl font-extrabold text-slate-800 mb-6">01</div>
+                        <h3 class="header-font text-lg text-white font-bold mb-3">Arhetipurile și Matricea Primară</h3>
+                        <p class="text-slate-400 text-xs leading-relaxed mb-6">
+                            Studiul aprofundat al celor 9 compartimente din Pătratul lui Pitagora. Cum să citești corect golurile, surplusurile și conexiunile subtile din matricea natală pentru optimizarea profilului personal.
+                        </p>
+                    </div>
+                    <span class="text-[9px] font-bold text-amber-500 uppercase tracking-widest">Modul Teoretic și Practic</span>
+                </div>
+
+                <!-- Modulul 2 -->
+                <div class="bg-slate-900/25 border border-amber-500/30 p-8 rounded-xl shadow-lg shadow-amber-950/5 flex flex-col justify-between transform scale-100 lg:scale-105">
+                    <div>
+                        <div class="text-4xl font-extrabold text-amber-600/20 mb-6">02</div>
+                        <h3 class="header-font text-lg text-white font-bold mb-3">Algoritmii de Lucru & Gematria</h3>
+                        <p class="text-slate-400 text-xs leading-relaxed mb-6">
+                            Însușirea tehnicilor matematice din școala rusă și pitagoreică (sistemul de calcul W1-W4). Calculul vibrației numelui prin tabelele de corespondență de elită și ajustarea destinului prin nume.
+                        </p>
+                    </div>
+                    <span class="text-[9px] font-bold text-amber-500 uppercase tracking-widest">Modul de Calcul Avansat</span>
+                </div>
+
+                <!-- Modulul 3 -->
+                <div class="bg-slate-900/25 border border-slate-800/80 p-8 rounded-xl hover:border-amber-500/40 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="text-4xl font-extrabold text-slate-800 mb-6">03</div>
+                        <h3 class="header-font text-lg text-white font-bold mb-3">One Persona Business Masterclass</h3>
+                        <p class="text-slate-400 text-xs leading-relaxed mb-6">
+                            Metoda practică de a transforma expertiza numerologică într-o afacere premium cu un singur operator. Strategii de monetizare, structurarea ședințelor de consultanță și atragerea clienților de elită.
+                        </p>
+                    </div>
+                    <span class="text-[9px] font-bold text-amber-500 uppercase tracking-widest">Modul Strategic și Comercial</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="border-t border-slate-900 bg-slate-950/60 py-16">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
+            <div>
+                <div class="header-font text-lg font-bold text-white mb-1">FLOOARE<span class="text-amber-500">.RO</span></div>
+                <p class="text-slate-500 text-[9px] uppercase tracking-widest">Portalul Oficial al Arhetipurilor • © 2026</p>
+            </div>
+            <div class="flex gap-6 text-[10px] font-bold uppercase tracking-widest text-slate-400">
+                <a href="#analizator" class="hover:text-amber-500 transition">Diagnoză</a>
+                <a href="#curs-structura" class="hover:text-amber-500 transition">Curs</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let radarChartInstance = null;
+
+        // Tabel de conversie Gematrie Pitagoreică (Litere -> Cifre)
+        const gematriaTable = {
+            'A': 1, 'B': 2, 'C': 3, 'D': 4, 'E': 5, 'F': 6, 'G': 7, 'H': 8, 'I': 9,
+            'J': 1, 'K': 2, 'L': 3, 'M': 4, 'N': 5, 'O': 6, 'P': 7, 'Q': 8, 'R': 9,
+            'S': 1, 'T': 2, 'U': 3, 'V': 4, 'W': 5, 'X': 6, 'Y': 7, 'Z': 8,
+            'Ă': 1, 'Â': 1, 'Î': 9, 'Ș': 1, 'Ț': 2 // Diacritice adaptate românește
+        };
+
+        // Funcție de reducere a unui număr la cifră simplă (exceptând numerele maestre 11, 22)
+        function reduceToSingleDigit(n) {
+            while (n > 9 && n !== 11 && n !== 22) {
+                n = n.toString().split('').reduce((acc, digit) => acc + parseInt(digit, 10), 0);
+            }
+            return n;
+        }
+
+        // Calculează Gematria pe baza numelui introdus
+        function calculateGematriaValue(text) {
+            if (!text) return 0;
+            const cleanedText = text.toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+            let sum = 0;
+            for (let char of cleanedText) {
+                if (gematriaTable[char]) {
+                    sum += gematriaTable[char];
+                }
+            }
+            return reduceToSingleDigit(sum);
+        }
+
+        // Calculează vibrația locului nașterii (pe baza gematriei localității)
+        function calculatePlaceValue(text) {
+            if (!text) return "-";
+            const score = calculateGematriaValue(text);
+            return score > 0 ? score : "-";
+        }
+
+        // Funcția centrală de calcul numerologic complex
+        function calculateEliteNumerology() {
+            const nameInput = document.getElementById('calcName').value.trim();
+            const dobInput = document.getElementById('calcDob').value;
+            const placeInput = document.getElementById('calcPlace').value.trim();
+
+            if (!nameInput || !dobInput) {
+                alert("Vă rugăm să introduceți cel puțin Numele complet și Data Nașterii pentru o diagnosticare corectă.");
+                return;
+            }
+
+            // Extragere componente dată naștere
+            const parts = dobInput.split('-');
+            const yearStr = parts[0];
+            const monthStr = parts[1];
+            const dayStr = parts[2];
+
+            const dobCombinedString = dayStr + monthStr + yearStr; // "DDMMYYYY"
+            const dateDigits = dobCombinedString.split('').map(Number);
+
+            // 1. Calculul Numerelor de Lucru (Algoritmul Complet W1-W4)
+            // W1 = Suma tuturor cifrelor din data nașterii
+            const w1 = dateDigits.reduce((acc, curr) => acc + curr, 0);
+
+            // W2 = Reducerea sumei W1 la o singură cifră sau număr maestru
+            const w2 = reduceToSingleDigit(w1);
+
+            // W3 = W1 minus dublul primei cifre diferite de zero din ziua nașterii
+            const firstDayDigit = parseInt(dayStr[0]) !== 0 ? parseInt(dayStr[0]) : parseInt(dayStr[1]);
+            const w3 = Math.abs(w1 - (2 * firstDayDigit));
+
+            // W4 = Reducerea sumei W3 la o singură cifră sau număr maestru
+            const w4 = reduceToSingleDigit(w3);
+
+            // Afișare Numere de Lucru
+            document.getElementById('workingNumbersLabel').innerText = `Numere de lucru: ${w1}.${w2} | ${w3}.${w4}`;
+
+            // Gematrie nume și loc
+            const nameScore = calculateGematriaValue(nameInput);
+            const placeScore = calculatePlaceValue(placeInput);
+
+            document.getElementById('destinyDigit').innerText = w2;
+            document.getElementById('nameDigit').innerText = nameScore;
+            document.getElementById('placeDigit').innerText = placeScore;
+
+            // 2. Construirea Pătratului lui Pitagora (Matricea Psiho-Informațională)
+            // Stringul complet care populează matricea este compus din cifrele datei de naștere + cifrele numerelor de lucru
+            const allMatrixNumbers = dobCombinedString + w1.toString() + w2.toString() + w3.toString() + w4.toString();
+            
+            // Contorizăm numărul de apariții ale fiecărei cifre de la 1 la 9 (excluzând 0)
+            const occurrences = {};
+            for (let i = 1; i <= 9; i++) {
+                occurrences[i] = 0;
+            }
+
+            for (let char of allMatrixNumbers) {
+                if (char !== '0' && occurrences[char] !== undefined) {
+                    occurrences[char]++;
+                }
+            }
+
+            // Actualizare vizuală a Pătratului în UI
+            for (let i = 1; i <= 9; i++) {
+                const count = occurrences[i];
+                const cellElement = document.getElementById(`cell${i}`);
+                const parentSlot = cellElement.closest('.matrix-slot');
+
+                if (count > 0) {
+                    cellElement.innerText = i.toString().repeat(count);
+                    parentSlot.classList.add('active');
+                } else {
+                    cellElement.innerText = "---";
+                    parentSlot.classList.remove('active');
+                }
+            }
+
+            // 3. Generarea Radarului energetic (Axe)
+            // Fizic (Axa 1-4-7) | Emoțional (Axa 2-5-8) | Mental (Axa 3-6-9) | Intuitiv (Axa 5-9 specială)
+            const scoreFizic = occurrences[1] + occurrences[4] + occurrences[7];
+            const scoreEmotional = occurrences[2] + occurrences[5] + occurrences[8];
+            const scoreMental = occurrences[3] + occurrences[6] + occurrences[9];
+            const scoreIntuitiv = occurrences[5] + occurrences[9];
+
+            updateRadarChart(scoreFizic, scoreEmotional, scoreMental, scoreIntuitiv);
+
+            // 4. Generarea Textului de Interpretare Subtilă
+            generateSubtleInterpretation(nameInput, occurrences, w2, nameScore);
+
+            // Revelare interfață de diagnoză
+            const dashboard = document.getElementById('analysisDashboard');
+            dashboard.classList.remove('hidden');
+
+            // Scroll fin către rezultate
+            dashboard.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Actualizare Chart.js Radar
+        function updateRadarChart(fizic, emotional, mental, intuitiv) {
+            const ctx = document.getElementById('radarCanvas').getContext('2d');
+            
+            if (radarChartInstance) {
+                radarChartInstance.destroy();
+            }
+
+            radarChartInstance = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: ['FIZIC (1-4-7)', 'EMOȚIONAL (2-5-8)', 'MENTAL (3-6-9)', 'INTUITIV (5-9)'],
+                    datasets: [{
+                        data: [fizic, emotional, mental, intuitiv],
+                        backgroundColor: 'rgba(245, 158, 11, 0.1)',
+                        borderColor: '#f59e0b',
+                        borderWidth: 2,
+                        pointBackgroundColor: '#ffffff',
+                        pointBorderColor: '#f59e0b',
+                        pointHoverBackgroundColor: '#f59e0b',
+                        pointHoverBorderColor: '#ffffff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            min: 0,
+                            max: 8,
+                            ticks: { display: false },
+                            grid: { color: 'rgba(255, 255, 255, 0.05)' },
+                            angleLines: { color: 'rgba(255, 255, 255, 0.05)' },
+                            pointLabels: {
+                                color: '#9ca3af',
+                                font: {
+                                    family: 'Inter',
+                                    size: 9,
+                                    weight: 'bold'
+                                }
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+        }
+
+        // Motorul lingvistic de analiză subtilă - corelat strategic cu curricula cursului
+        function generateSubtleInterpretation(name, occs, destiny, nameScore) {
+            let html = "";
+            
+            // Introducere personalizată
+            html += `<p class="mb-4">Structura energetică analizată pentru <strong>${name}</strong> indică o arhitectură arhetipală condusă de Calea Vieții cu vibrația dominantă <strong>${destiny}</strong> și o rezonanță socială exprimată prin vibrația numelui <strong>${nameScore}</strong>.</p>`;
+
+            // Analiză Ego (Axa 1)
+            const eg = occs[1];
+            if (eg > 3) {
+                html += `<p class="mb-4"><strong class="text-white">Nucleul Identității (Ego ${"1".repeat(eg)}):</strong> Dețineți o amprentă de autoritate nativă remarcabilă. Vă puteți impune cu ușurință în orice structură colectivă. Riscul subtil rezidă în tendința de auto-izolare prin refuzul ierarhiilor exterioare. În <span class="text-amber-500">Modulul 1 al cursului flooare.ro</span> studiem cum se poate recalibra acest vector în raport cu colaboratorii.</p>`;
+            } else if (eg <= 1) {
+                html += `<p class="mb-4"><strong class="text-white">Nucleul Identității (Ego slab sau absent):</strong> Tendință marcată spre auto-sabotare și punerea pe plan secundar a propriilor priorități. Structura voastră solicită asimilarea de urgență a tehnicilor de auto-afirmare pe care le detaliem în curricula noastră practică.</p>`;
+            } else {
+                html += `<p class="mb-4"><strong class="text-white">Nucleul Identității (Ego echilibrat):</strong> Capacitate sănătoasă de manifestare personală, fără derapaje egocentrice. Echilibru ideal în relațiile de business.</p>`;
+            }
+
+            // Analiză Canal Central Logica (5)
+            const logica = occs[5];
+            if (logica === 0) {
+                html += `<p class="mb-4 text-amber-500 font-semibold"><strong class="text-white">Deficit de Logică (Lipsa Cifrei 5):</strong> Absența cifrei 5 indică un "canal central" deschis, unde deciziile sunt luate aproape exclusiv bazate pe intuiție brută, fără filtru rațional stabil. Acest tipar expune adesea nativul la greșeli majore de investiții sau asocieri greșite. În cadrul <span class="underline">Modulului 2 de Calcul Avansat</span>, predăm exact algoritmii mentali de compensare pentru a construi un "pod" logic solid în business.</p>`;
+            } else {
+                html += `<p class="mb-4"><strong class="text-white">Canalul Logic (5):</strong> Structură analitică activă. Aveți abilitatea de a planifica, a calcula riscuri și a nu vă lăsa pradă emoțiilor imediate în mediul profesional.</p>`;
+            }
+
+            // Analiză Energie Mentală și Memorie (9)
+            const mem = occs[9];
+            if (mem > 2) {
+                html += `<p class="mb-4"><strong class="text-white">Capacitatea de Sinteză (Memorie ${"9".repeat(mem)}):</strong> Mintea voastră operează la viteze mari, procesând cantități uriașe de informații. Există însă pericolul supra-analizării (overthinking), care poate paraliza acțiunea. Vă invităm să studiați în modulele practice cum să canalizați acest surplus direct în strategii pragmatice de piață.</p>`;
+            }
+
+            // Concluzie strategică (One Persona Business pitch)
+            html += `<div class="mt-6 p-4 bg-amber-500/5 border border-amber-500/20 rounded-lg text-xs">`;
+            html += `<p class="text-amber-500 font-bold mb-1">RECOMANDARE DE ELITĂ:</p>`;
+            html += `<p>Fiecare lipsă sau surplus din această matrice nu este un diagnostic negativ, ci reprezintă o oportunitate imensă de optimizare strategică. Pentru a stăpâni complet aceste corelații matematice și pentru a obține acreditarea de analist autorizat, accesați modulele complete din programul nostru strategic de la secțiunea de mai jos.</p>`;
+            html += `</div>`;
+
+            document.getElementById('interpretationContent').innerHTML = html;
+        }
+    </script>
+</body>
+</html>
